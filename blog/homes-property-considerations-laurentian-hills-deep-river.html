@@ -1,6 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18348033498"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'AW-18348033498');
+  </script>
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Homes and Property Considerations in Laurentian Hills &amp; Deep River | Prakash Solanki, REALTOR®</title>
@@ -15,441 +24,263 @@
   <meta property="og:image" content="https://solankihomes.ca/remax_logo_bann.png">
   <meta property="og:site_name" content="Solanki Homes">
 
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            remax: {
+              red: '#DC2626',
+              blue: '#003399',
+              darkBlue: '#0F172A',
+              gold: '#D4AF37',
+            }
+          },
+          fontFamily: {
+            sans: ['"Inter"', '"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
   <style>
-    :root {
-      --primary-navy: #0f294a;
-      --remax-red: #dc1c2e;
-      --remax-blue: #003da5;
-      --text-dark: #1f2937;
-      --text-muted: #4b5563;
-      --bg-light: #f8fafc;
-      --border-color: #e5e7eb;
+    *, ::before, ::after {
+      box-sizing: border-box !important;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    html {
+      scroll-behavior: smooth;
+      overscroll-behavior-y: none;
     }
-
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      color: var(--text-dark);
-      background-color: var(--bg-light);
-      line-height: 1.7;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+      padding-top: 112px;
+      touch-action: pan-y;
     }
-
-    /* Sticky Top Header */
-    .sticky-header {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      background-color: #ffffff;
-      border-bottom: 2px solid var(--border-color);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-      padding: 12px 20px;
-    }
-
-    .header-container {
-      max-width: 1100px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .agent-brand {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .agent-name {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--primary-navy);
-      line-height: 1.2;
-    }
-
-    .agent-name span {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--remax-red);
-      letter-spacing: 0.5px;
-    }
-
-    .brokerage-info {
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-
-    .brokerage-address {
-      font-size: 0.72rem;
-      color: var(--text-muted);
-    }
-
-    .header-logo img {
-      height: 36px;
-      width: auto;
-      display: block;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .btn-home {
-      background-color: var(--primary-navy);
-      color: #ffffff;
-      text-decoration: none;
-      padding: 8px 14px;
-      border-radius: 6px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      transition: background-color 0.2s;
-    }
-
-    .btn-home:hover {
-      background-color: #1e40af;
-    }
-
-    .btn-call {
-      background-color: var(--remax-red);
-      color: #ffffff;
-      text-decoration: none;
-      padding: 8px 14px;
-      border-radius: 6px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      transition: background-color 0.2s;
-    }
-
-    .btn-call:hover {
-      background-color: #b91c1c;
-    }
-
-    /* Main Article Layout */
-    .article-wrapper {
-      max-width: 840px;
-      margin: 28px auto;
-      background: #ffffff;
-      border-radius: 12px;
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
-      padding: 40px 32px;
-    }
-
-    .category-badge {
-      display: inline-block;
-      background-color: #e0e7ff;
-      color: var(--remax-blue);
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      padding: 5px 12px;
-      border-radius: 20px;
-      margin-bottom: 14px;
-    }
-
-    h1 {
-      font-size: 2rem;
-      color: var(--primary-navy);
-      line-height: 1.25;
-      margin-bottom: 12px;
-    }
-
-    .byline {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      padding-bottom: 20px;
-      margin-bottom: 26px;
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .byline strong {
-      color: var(--primary-navy);
-    }
-
-    p {
-      margin-bottom: 18px;
-      font-size: 1.04rem;
-    }
-
-    h2 {
-      font-size: 1.38rem;
-      color: var(--primary-navy);
-      margin-top: 34px;
-      margin-bottom: 12px;
-      padding-bottom: 6px;
-      border-bottom: 2px solid #f1f5f9;
-    }
-
-    ul.checklist {
-      margin: 14px 0 22px 20px;
-    }
-
-    ul.checklist li {
-      margin-bottom: 12px;
-      font-size: 1.02rem;
-    }
-
-    /* Key Takeaways Summary Grid */
-    .highlight-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-      margin: 24px 0 28px 0;
-    }
-
-    .highlight-card {
-      background-color: #f8fafc;
-      border: 1px solid var(--border-color);
-      border-top: 3px solid var(--remax-blue);
-      border-radius: 8px;
-      padding: 16px;
-    }
-
-    .highlight-card h3 {
-      font-size: 0.98rem;
-      color: var(--primary-navy);
-      margin-bottom: 6px;
-    }
-
-    .highlight-card p {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-bottom: 0;
-      line-height: 1.5;
-    }
-
-    .tip-box {
-      background-color: #f1f5f9;
-      border-left: 4px solid var(--remax-blue);
-      padding: 20px 22px;
-      border-radius: 0 8px 8px 0;
-      margin: 28px 0;
-    }
-
-    .tip-box h3 {
-      font-size: 1.06rem;
-      color: var(--primary-navy);
-      margin-bottom: 6px;
-    }
-
-    .tip-box p {
-      margin-bottom: 0;
-      font-size: 0.97rem;
-    }
-
-    /* Call to Action Box */
-    .cta-box {
-      background: linear-gradient(135deg, #0f294a 0%, #003da5 100%);
-      color: #ffffff;
-      padding: 30px 24px;
-      border-radius: 10px;
-      margin-top: 38px;
-      text-align: center;
-    }
-
-    .cta-box h3 {
-      font-size: 1.42rem;
-      margin-bottom: 10px;
-    }
-
-    .cta-box p {
-      color: #e2e8f0;
-      font-size: 0.98rem;
-      margin-bottom: 22px;
-    }
-
-    .cta-buttons {
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .btn-cta-primary {
-      background-color: var(--remax-red);
-      color: #ffffff;
-      text-decoration: none;
-      padding: 12px 22px;
-      border-radius: 6px;
-      font-weight: 700;
-      font-size: 0.95rem;
-    }
-
-    .btn-cta-secondary {
-      background-color: #ffffff;
-      color: var(--primary-navy);
-      text-decoration: none;
-      padding: 12px 22px;
-      border-radius: 6px;
-      font-weight: 700;
-      font-size: 0.95rem;
-    }
-
-    /* Compliant Footer */
-    footer {
-      max-width: 840px;
-      margin: 0 auto 40px auto;
-      padding: 20px;
-      text-align: center;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    .disclaimer {
-      font-size: 0.75rem;
-      color: #6b7280;
-      margin-top: 12px;
-      line-height: 1.55;
-    }
-
-    @media (max-width: 640px) {
-      .sticky-header {
-        padding: 10px 14px;
-      }
-      .header-logo img {
-        height: 28px;
-      }
-      .article-wrapper {
-        margin: 14px;
-        padding: 24px 18px;
-      }
-      h1 {
-        font-size: 1.55rem;
-      }
-      .header-actions {
-        width: 100%;
-        justify-content: flex-start;
+    @media (min-width: 768px) {
+      body {
+        padding-top: 74px;
       }
     }
   </style>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DWEZHBZ82Z"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-DWEZHBZ82Z');
+  </script>
 </head>
-<body>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-remax-red selection:text-white">
 
-  <!-- STICKY HEADER -->
-  <header class="sticky-header">
-    <div class="header-container">
-      <div class="agent-brand">
-        <div class="agent-name">Prakash Solanki <span>REALTOR®</span></div>
-        <div class="brokerage-info">RE/MAX Pembroke Realty Ltd., Brokerage</div>
-        <div class="brokerage-address">10A Canadian Forces Blvd, Petawawa, ON K8H 0H4</div>
+  <!-- STICKY NAVIGATION HEADER (MATCHING IND3 STYLE) -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-sm w-full">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 sm:py-2.5 flex items-center justify-between gap-2 sm:gap-4 w-full">
+
+      <!-- LEFT: AGENT NAME, REALTOR®, BROKERAGE & ADDRESS -->
+      <a href="https://solankihomes.ca" class="flex flex-col min-w-0 flex-shrink group">
+        <div class="flex items-center gap-1.5 leading-tight truncate">
+          <span class="text-base sm:text-lg lg:text-xl font-black tracking-tight text-slate-900 group-hover:text-remax-blue transition-colors">
+            Prakash Solanki
+          </span>
+          <span class="text-xs font-extrabold tracking-wider text-remax-blue uppercase">
+            REALTOR®
+          </span>
+        </div>
+        <span class="text-[11px] sm:text-xs font-black uppercase tracking-wider text-slate-700 block leading-tight mt-0.5 truncate">
+          RE/MAX Pembroke Realty Ltd., Brokerage
+        </span>
+        <span class="text-[10px] sm:text-[11px] font-bold text-slate-600 block leading-tight mt-0.5 truncate">
+          📍 10A Canadian Forces Dr., Petawawa, ON
+        </span>
+      </a>
+
+      <!-- CENTER: RE/MAX LOGO -->
+      <div class="flex items-center justify-center flex-shrink-0 px-1 sm:px-4">
+        <img src="https://solankihomes.ca/Remax_with_balloon_2.png" alt="RE/MAX Pembroke Realty Ltd., Brokerage Logo" class="h-9 sm:h-11 md:h-12 w-auto object-contain transition-all" onerror="this.onerror=null; this.src='https://solankihomes.ca/remax_logo_bann.png';">
       </div>
 
-      <div class="header-logo">
-        <img src="https://solankihomes.ca/remax_logo_bann.png" alt="RE/MAX Pembroke Realty Ltd., Brokerage">
-      </div>
+      <!-- RIGHT: BUTTONS (DESKTOP) -->
+      <div class="hidden md:flex items-center gap-2 flex-shrink-0">
+        <a href="https://solankihomes.ca" title="Click to visit SolankiHomes.ca main webpage" aria-label="Click to visit SolankiHomes.ca main webpage" class="inline-flex items-center justify-center gap-1.5 bg-remax-blue hover:bg-blue-900 text-white font-black px-3.5 py-2.5 rounded-xl text-sm transition-all duration-200 shadow-md whitespace-nowrap">
+          <svg class="w-4 h-4 text-white flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 9.414V17a1 1 0 001 1h2a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1h2a1 1 0 001-1V9.414l1.293 1.293a1 1 0 001.414-1.414l-7-7z"/>
+          </svg>
+          <span>Home</span>
+        </a>
 
-      <div class="header-actions">
-        <a href="https://solankihomes.ca" title="Click to visit SolankiHomes.ca main webpage" aria-label="Click to visit SolankiHomes.ca main webpage" class="btn-home">🏠 Home</a>
-        <a href="tel:6132033313" class="btn-call">📞 (613) 203-3313</a>
+        <a href="tel:16132033313" class="inline-flex items-center justify-center gap-1.5 bg-remax-red hover:bg-red-700 text-white font-black px-3.5 py-2.5 rounded-xl text-sm transition-all duration-200 shadow-md whitespace-nowrap">
+          <svg class="w-4 h-4 text-white flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/></svg>
+          <span>(613) 203-3313</span>
+        </a>
+
+        <a href="sms:16132033313" class="inline-flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-black px-3.5 py-2.5 rounded-xl text-sm transition-all duration-200 shadow-md whitespace-nowrap">
+          <svg class="w-4 h-4 text-white flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+          <span>Text</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- MOBILE-ONLY SECOND ROW FOR BUTTONS -->
+    <div class="flex md:hidden items-center justify-center w-full px-2 py-2 bg-[#00205B] border-t border-white/10">
+      <div class="grid grid-cols-3 gap-1.5 w-full">
+        <a href="https://solankihomes.ca" title="Click to visit SolankiHomes.ca main webpage" aria-label="Click to visit SolankiHomes.ca main webpage" class="inline-flex items-center justify-center gap-1 bg-remax-blue hover:bg-blue-900 text-white font-black px-1.5 py-2.5 rounded-xl text-[11px] transition-all duration-200 shadow-md whitespace-nowrap">
+          <svg class="w-3.5 h-3.5 text-white flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 9.414V17a1 1 0 001 1h2a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1h2a1 1 0 001-1V9.414l1.293 1.293a1 1 0 001.414-1.414l-7-7z"/>
+          </svg>
+          <span>Home</span>
+        </a>
+
+        <a href="tel:16132033313" class="inline-flex items-center justify-center gap-1 bg-remax-red hover:bg-red-700 text-white font-black px-1.5 py-2.5 rounded-xl text-[11px] transition-all duration-200 shadow-md whitespace-nowrap">
+          <svg class="w-3.5 h-3.5 text-white flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/></svg>
+          <span>(613) 203-3313</span>
+        </a>
+
+        <a href="sms:16132033313" class="inline-flex items-center justify-center gap-1 bg-emerald-600 hover:bg-emerald-700 text-white font-black px-1.5 py-2.5 rounded-xl text-[11px] transition-all duration-200 shadow-md whitespace-nowrap">
+          <svg class="w-3.5 h-3.5 text-white flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+          <span>Text</span>
+        </a>
       </div>
     </div>
   </header>
 
+  <!-- ARTICLE HERO BANNER -->
+  <section class="bg-slate-900 text-white py-10 sm:py-14 px-4 sm:px-6 lg:px-8 border-b-4 border-remax-red">
+    <div class="max-w-4xl mx-auto text-center">
+      <span class="inline-block text-xs font-black uppercase tracking-widest bg-remax-red/20 text-red-300 px-3.5 py-1.5 rounded-full border border-remax-red/40">
+        Upper Ottawa Valley Property Guide
+      </span>
+      <h1 class="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight mt-4 mb-4 leading-tight">
+        Homes and Property Considerations in Laurentian Hills &amp; Deep River
+      </h1>
+      <p class="text-slate-300 text-sm sm:text-base">
+        Published by <strong class="text-white">Prakash Solanki, REALTOR®</strong> | RE/MAX Pembroke Realty Ltd., Brokerage &bull; November 28, 2026
+      </p>
+      <p class="text-slate-400 text-xs sm:text-sm mt-1">
+        10A Canadian Forces Dr., Petawawa, ON K8H 0H4
+      </p>
+    </div>
+  </section>
+
   <!-- MAIN BLOG CONTENT -->
-  <main class="article-wrapper">
-    <span class="category-badge">Upper Ottawa Valley Property Guide</span>
-    <h1>Homes and Property Considerations in Laurentian Hills &amp; Deep River</h1>
-    <div class="byline">
-      By <strong>Prakash Solanki</strong>, REALTOR® | RE/MAX Pembroke Realty Ltd., Brokerage &bull; November 28, 2026
-    </div>
+  <main class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+    <article class="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200 space-y-6 text-slate-700 leading-relaxed text-base sm:text-lg">
 
-    <p>
-      Along the upper Ottawa Valley corridor along Highway 17, <strong>Laurentian Hills</strong> and <strong>Deep River</strong> draw buyers and homeowners looking for quieter surroundings, scenic Ottawa River access, and a strong sense of community. Because housing options in this stretch of Renfrew County range from compact town streets to larger wooded lots and rural properties, taking time to compare practical property features early makes a big difference.
-    </p>
-
-    <p>
-      In my experience helping buyers and sellers evaluate homes across the Ottawa Valley, the smoothest decisions come from looking beyond surface finishes and checking how a property's lot, servicing, and location fit your day-to-day routine all year long.
-    </p>
-
-    <!-- AT A GLANCE CARDS -->
-    <div class="highlight-grid">
-      <div class="highlight-card">
-        <h3>Town vs. Wooded Lots</h3>
-        <p>Compare walkable residential streets in Deep River with larger, treed parcels across Laurentian Hills.</p>
-      </div>
-      <div class="highlight-card">
-        <h3>Servicing &amp; Systems</h3>
-        <p>Verify municipal water and sewer connections versus private wells, septic systems, and heating fuel setups.</p>
-      </div>
-      <div class="highlight-card">
-        <h3>Year-Round Commuting</h3>
-        <p>Factor in winter road maintenance and drive times toward Petawawa, Pembroke, and local employers.</p>
-      </div>
-    </div>
-
-    <h2>1. Comparing Community Character &amp; Lot Styles</h2>
-    <p>
-      Although Deep River and Laurentian Hills sit side by side, each offers distinct neighbourhoods and lot configurations worth weighing before you narrow your search or prepare a home for sale:
-    </p>
-    <ul class="checklist">
-      <li><strong>Deep River Residential Streets:</strong> Known for its planned, walkable layout, mature trees, recreational trails, and proximity to the Ottawa River shoreline. Many properties feature manageable yard sizes that appeal to homeowners who want convenience without heavy acreage upkeep.</li>
-      <li><strong>Laurentian Hills Communities (Chalk River, Point Alexander &amp; Beyond):</strong> Encompasses both village pockets and wider rural stretches where larger lots, mature pine and hardwood cover, extra garage or workshop space, and greater privacy between neighbours are common.</li>
-      <li><strong>Lot Boundaries &amp; Water Proximity:</strong> For properties near creeks, low-lying ground, or the Ottawa River, it is wise to check lot lines, drainage patterns, shoreline setback rules, and any conservation or municipal restrictions before making plans for additions or outbuildings.</li>
-    </ul>
-
-    <h2>2. Municipal Services vs. Private Wells &amp; Septic Systems</h2>
-    <p>
-      One of the most important practical differences between properties in Deep River and outlying parts of Laurentian Hills comes down to how water, wastewater, and utilities are handled:
-    </p>
-    <ul class="checklist">
-      <li><strong>Water Supply &amp; Potability Testing:</strong> In-town homes generally connect to municipal water, while rural properties rely on drilled or dug wells. If a property uses a private well, review recent water quality test results and ask about flow rate and filtration equipment.</li>
-      <li><strong>Septic System Age &amp; Maintenance Records:</strong> Where municipal sewers are not available, confirm the septic tank and leaching bed location, age, and recent pump-out or inspection history.</li>
-      <li><strong>Heating Fuel &amp; Energy Costs:</strong> Homes in the upper Valley use a mix of natural gas (where available), propane, oil, electric baseboards, wood stoves, and heat pumps. Reviewing 12 months of utility statements helps clarify true winter operating costs.</li>
-    </ul>
-
-    <div class="tip-box">
-      <h3>My Practical Tip for Sellers in Laurentian Hills &amp; Deep River</h3>
-      <p>
-        If you are thinking about listing a rural or semi-rural property, gathering your well test records, septic receipts, survey or property sketches, and recent utility bills before going to market builds immediate confidence with prospective buyers and helps keep conditional periods smooth.
+      <p class="font-medium text-slate-900">
+        Along the upper Ottawa Valley corridor along Highway 17, <strong>Laurentian Hills</strong> and <strong>Deep River</strong> draw buyers and homeowners looking for quieter surroundings, scenic Ottawa River access, and a strong sense of community. Because housing options in this stretch of Renfrew County range from compact town streets to larger wooded lots and rural properties, taking time to compare practical property features early makes a big difference.
       </p>
-    </div>
 
-    <h2>3. Winter Readiness, Road Access &amp; Everyday Commutes</h2>
-    <p>
-      Living in the upper Ottawa Valley means planning for genuine four-season weather. When viewing or evaluating a property, look closely at how it performs during late autumn and winter:
-    </p>
-    <ul class="checklist">
-      <li><strong>Driveway Length &amp; Snow Clearing:</strong> Longer rural driveways and sloped approaches require more time or equipment to plow and sand after heavy snowfalls.</li>
-      <li><strong>Year-Round Municipal vs. Private Roads:</strong> Confirm whether the road fronting the property is maintained year-round by the municipality or governed by a private road agreement.</li>
-      <li><strong>Daily Travel Routines:</strong> Many residents commute between Deep River, Chalk River, Petawawa, and Pembroke for work, schools, and shopping. Driving your expected route during typical morning or evening hours gives you a realistic feel for travel time and winter visibility.</li>
-    </ul>
-
-    <h2>4. Planning Your Next Step With Clear Local Guidance</h2>
-    <p>
-      Whether you are searching for your next home in Deep River or Laurentian Hills, or preparing to sell a property you already own, having accurate local context and a step-by-step plan helps take the stress out of big decisions. I work directly with buyers and sellers across the Ottawa Valley in accordance with Real Estate Council of Ontario (RECO) and Trust in Real Estate Services Act (TRESA) standards so every step is transparent from day one.
-    </p>
-
-    <!-- CALL TO ACTION -->
-    <div class="cta-box">
-      <h3>Exploring Real Estate in Laurentian Hills or Deep River?</h3>
       <p>
-        Reach out to discuss your plans, ask questions about specific neighbourhoods, or set up customized property updates across the Ottawa Valley.
+        In my experience helping buyers and sellers evaluate homes across the Ottawa Valley, the smoothest decisions come from looking beyond surface finishes and checking how a property's lot, servicing, and location fit your day-to-day routine all year long.
       </p>
-      <div class="cta-buttons">
-        <a href="https://buyer.solankihomes.ca/" class="btn-cta-primary">Explore Buyer Resources</a>
-        <a href="https://seller.solankihomes.ca/" class="btn-cta-secondary">Explore Seller Resources</a>
+
+      <!-- AT A GLANCE CARDS -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 my-6">
+        <div class="bg-slate-50 border border-slate-200 border-t-4 border-t-remax-blue rounded-2xl p-4">
+          <h3 class="text-sm font-extrabold text-slate-900 mb-1">Town vs. Wooded Lots</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mb-0 leading-relaxed">
+            Compare walkable residential streets in Deep River with larger, treed parcels across Laurentian Hills.
+          </p>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 border-t-4 border-t-remax-blue rounded-2xl p-4">
+          <h3 class="text-sm font-extrabold text-slate-900 mb-1">Servicing &amp; Systems</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mb-0 leading-relaxed">
+            Verify municipal water and sewer connections versus private wells, septic systems, and heating fuel setups.
+          </p>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 border-t-4 border-t-remax-blue rounded-2xl p-4">
+          <h3 class="text-sm font-extrabold text-slate-900 mb-1">Year-Round Commuting</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mb-0 leading-relaxed">
+            Factor in winter road maintenance and drive times toward Petawawa, Pembroke, and local employers.
+          </p>
+        </div>
       </div>
-    </div>
+
+      <h2 class="text-2xl font-black text-slate-900 pt-4">1. Comparing Community Character &amp; Lot Styles</h2>
+      <p>
+        Although Deep River and Laurentian Hills sit side by side, each offers distinct neighbourhoods and lot configurations worth weighing before you narrow your search or prepare a home for sale:
+      </p>
+      <ul class="list-disc pl-6 space-y-2 text-base text-slate-600">
+        <li><strong>Deep River Residential Streets:</strong> Known for its planned, walkable layout, mature trees, recreational trails, and proximity to the Ottawa River shoreline. Many properties feature manageable yard sizes that appeal to homeowners who want convenience without heavy acreage upkeep.</li>
+        <li><strong>Laurentian Hills Communities (Chalk River, Point Alexander &amp; Beyond):</strong> Encompasses both village pockets and wider rural stretches where larger lots, mature pine and hardwood cover, extra garage or workshop space, and greater privacy between neighbours are common.</li>
+        <li><strong>Lot Boundaries &amp; Water Proximity:</strong> For properties near creeks, low-lying ground, or the Ottawa River, it is wise to check lot lines, drainage patterns, shoreline setback rules, and any conservation or municipal restrictions before making plans for additions or outbuildings.</li>
+      </ul>
+
+      <h2 class="text-2xl font-black text-slate-900 pt-4">2. Municipal Services vs. Private Wells &amp; Septic Systems</h2>
+      <p>
+        One of the most important practical differences between properties in Deep River and outlying parts of Laurentian Hills comes down to how water, wastewater, and utilities are handled:
+      </p>
+      <ul class="list-disc pl-6 space-y-2 text-base text-slate-600">
+        <li><strong>Water Supply &amp; Potability Testing:</strong> In-town homes generally connect to municipal water, while rural properties rely on drilled or dug wells. If a property uses a private well, review recent water quality test results and ask about flow rate and filtration equipment.</li>
+        <li><strong>Septic System Age &amp; Maintenance Records:</strong> Where municipal sewers are not available, confirm the septic tank and leaching bed location, age, and recent pump-out or inspection history.</li>
+        <li><strong>Heating Fuel &amp; Energy Costs:</strong> Homes in the upper Valley use a mix of natural gas (where available), propane, oil, electric baseboards, wood stoves, and heat pumps. Reviewing 12 months of utility statements helps clarify true winter operating costs.</li>
+      </ul>
+
+      <div class="bg-slate-100 border-l-4 border-remax-blue p-5 rounded-r-2xl my-6">
+        <h3 class="text-base font-extrabold text-slate-900 mb-1">My Practical Tip for Sellers in Laurentian Hills &amp; Deep River</h3>
+        <p class="text-sm sm:text-base text-slate-700 mb-0">
+          If you are thinking about listing a rural or semi-rural property, gathering your well test records, septic receipts, survey or property sketches, and recent utility bills before going to market builds immediate confidence with prospective buyers and helps keep conditional periods smooth.
+        </p>
+      </div>
+
+      <h2 class="text-2xl font-black text-slate-900 pt-4">3. Winter Readiness, Road Access &amp; Everyday Commutes</h2>
+      <p>
+        Living in the upper Ottawa Valley means planning for genuine four-season weather. When viewing or evaluating a property, look closely at how it performs during late autumn and winter:
+      </p>
+      <ul class="list-disc pl-6 space-y-2 text-base text-slate-600">
+        <li><strong>Driveway Length &amp; Snow Clearing:</strong> Longer rural driveways and sloped approaches require more time or equipment to plow and sand after heavy snowfalls.</li>
+        <li><strong>Year-Round Municipal vs. Private Roads:</strong> Confirm whether the road fronting the property is maintained year-round by the municipality or governed by a private road agreement.</li>
+        <li><strong>Daily Travel Routines:</strong> Many residents commute between Deep River, Chalk River, Petawawa, and Pembroke for work, schools, and shopping. Driving your expected route during typical morning or evening hours gives you a realistic feel for travel time and winter visibility.</li>
+      </ul>
+
+      <h2 class="text-2xl font-black text-slate-900 pt-4">4. Planning Your Next Step With Clear Local Guidance</h2>
+      <p>
+        Whether you are searching for your next home in Deep River or Laurentian Hills, or preparing to sell a property you already own, having accurate local context and a step-by-step plan helps take the stress out of big decisions. I work directly with buyers and sellers across the Ottawa Valley in accordance with Real Estate Council of Ontario (RECO) and Trust in Real Estate Services Act (TRESA) standards so every step is transparent from day one.
+      </p>
+
+      <!-- CALL TO ACTION BOX -->
+      <div class="bg-slate-900 text-white p-6 sm:p-8 rounded-2xl mt-8 text-center space-y-4">
+        <h3 class="text-xl font-extrabold">Exploring Real Estate in Laurentian Hills or Deep River?</h3>
+        <p class="text-slate-300 text-sm">
+          Reach out to discuss your plans, ask questions about specific neighbourhoods, or set up customized property updates across the Ottawa Valley.
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+          <a href="https://buyer.solankihomes.ca/" class="w-full sm:w-auto bg-remax-red hover:bg-red-700 text-white font-extrabold px-6 py-3 rounded-xl transition text-sm">
+            Explore Buyer Resources
+          </a>
+          <a href="https://seller.solankihomes.ca/" class="w-full sm:w-auto bg-remax-blue hover:bg-blue-900 text-white font-extrabold px-6 py-3 rounded-xl transition text-sm">
+            Explore Seller Resources
+          </a>
+        </div>
+      </div>
+
+    </article>
+
+    <!-- FOOTER & COMPLIANCE -->
+    <footer class="text-center mt-8 space-y-2 text-xs text-slate-500">
+      <p class="font-semibold text-slate-700">
+        Prakash Solanki, REALTOR® | RE/MAX Pembroke Realty Ltd., Brokerage
+      </p>
+      <p>10A Canadian Forces Dr., Petawawa, ON K8H 0H4 &bull; Phone: (613) 203-3313 &bull; Email: <a href="mailto:solanki.reqltor@gmail.com" class="text-remax-blue hover:underline">solanki.reqltor@gmail.com</a></p>
+      <p class="max-w-2xl mx-auto leading-relaxed">
+        Independently Owned and Operated. Not intended to solicit buyers or sellers currently under contract with another brokerage. All real estate services are provided in accordance with the Real Estate Council of Ontario (RECO) and the Trust in Real Estate Services Act (TRESA).
+      </p>
+      <div class="pt-2">
+        <a href="https://solankihomes.ca" title="Click to visit SolankiHomes.ca main webpage" class="text-sm font-bold text-remax-red hover:underline">
+          ← Back to SolankiHomes.ca Homepage
+        </a>
+      </div>
+    </footer>
   </main>
-
-  <!-- FOOTER -->
-  <footer>
-    <p>
-      <strong>Prakash Solanki</strong>, REALTOR® &bull; <strong>RE/MAX Pembroke Realty Ltd., Brokerage</strong><br>
-      10A Canadian Forces Blvd, Petawawa, ON K8H 0H4 &bull; Phone: (613) 203-3313 &bull; Email: <a href="mailto:solanki.reqltor@gmail.com" style="color: #003da5; text-decoration: none;">solanki.reqltor@gmail.com</a> &bull; <a href="https://solankihomes.ca" style="color: #003da5; text-decoration: none;">SolankiHomes.ca</a>
-    </p>
-    <p class="disclaimer">
-      Independently Owned and Operated. Not intended to solicit buyers or sellers currently under contract with another brokerage. All real estate services are provided in accordance with the Real Estate Council of Ontario (RECO) and the Trust in Real Estate Services Act (TRESA).
-    </p>
-  </footer>
 
 </body>
 </html>

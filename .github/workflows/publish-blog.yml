@@ -1,0 +1,39 @@
+name: Publish Scheduled Blogs
+
+on:
+  schedule:
+    # 7:00 AM EST (12:00 UTC) every 2 days
+    - cron: "0 12 */2 * *"
+    # One-time run at 1:00 AM EST (06:00 UTC) on Dec 9, 2026
+    - cron: "0 6 9 12 *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run scheduled blog publisher
+        run: python scripts/publish_scheduled_blogs.py
+
+      - name: Commit and push published changes
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "Publish scheduled blog post [skip ci]"
+            git push
+          else
+            echo "No changes to commit."
+          fi
